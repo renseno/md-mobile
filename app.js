@@ -227,6 +227,8 @@ function renderLibrary(){
   emptyState.hidden = rows.length > 0;
   // The empty state carries its own New button — don't stack a FAB on top of it.
   $('btnNew').hidden = rows.length === 0;
+  // Nothing to search until there's at least one document.
+  $('searchWrap').hidden = state.docs.length === 0;
 
   if (!rows.length && q){
     emptyState.querySelector('.empty-title').textContent = 'No matches';
