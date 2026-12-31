@@ -113,7 +113,16 @@ button{ font-family:inherit; touch-action:manipulation; }
   color:var(--accent-dim); margin-bottom:14px;
 }
 .empty-title{ margin:0 0 6px; font-size:16px; font-weight:600; }
-.empty-sub{ margin:0; font-size:14px; line-height:1.5; color:var(--text-dim); }
+.empty-sub{ margin:0 0 20px; font-size:14px; line-height:1.5; color:var(--text-dim); }
+.empty-actions{ display:flex; flex-direction:column; gap:10px; }
+.empty-btn{
+  width:100%; padding:13px 0;
+  background:var(--bg-panel-2);
+  border:1px solid var(--border); border-radius:10px;
+  color:var(--text); font-size:15px; font-weight:600;
+  cursor:pointer;
+}
+.empty-btn.primary{ background:var(--accent); border-color:var(--accent); color:#10131a; }
 
 /* ---------------- fab ---------------- */
 .fab{
