@@ -89,9 +89,9 @@ button{ font-family:inherit; touch-action:manipulation; }
 .doc-row{
   display:flex; align-items:center; gap:12px;
   padding:13px 18px;
-  border-bottom:1px solid rgba(56,58,66,.5);
   cursor:pointer;
 }
+.doc-row + .doc-row{ border-top:1px solid rgba(56,58,66,.55); }
 .doc-row:active{ background:var(--bg-panel); }
 .doc-row-main{ flex:1 1 auto; min-width:0; }
 .doc-row-name{

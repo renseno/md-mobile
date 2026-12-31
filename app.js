@@ -208,7 +208,11 @@ async function loadDocs(){
 
 function snippet(content){
   const { body } = splitFrontmatter(content || '');
-  const flat = body.replace(/[#>*_`\-\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const flat = body
+    .replace(/\\n/g, ' ')
+    .replace(/[#>*_`\-\[\]()|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   return flat.slice(0, 90);
 }
 
