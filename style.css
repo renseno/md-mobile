@@ -83,10 +83,10 @@ button{ font-family:inherit; touch-action:manipulation; }
   overflow-y:auto; -webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain;
 }
-#libraryScroll{ padding-bottom:calc(96px + var(--safe-b)); }
+#libraryScroll{ padding-bottom:calc(96px + var(--safe-b)); display:flex; flex-direction:column; }
 
 /* ---------------- library list ---------------- */
-.doc-list{ padding:6px 0; }
+.doc-list{ padding:6px 0; flex:0 0 auto; }
 .doc-row{
   display:flex; align-items:center; gap:12px;
   padding:0 18px;
@@ -107,19 +107,24 @@ button{ font-family:inherit; touch-action:manipulation; }
 }
 
 /* ---------------- empty ---------------- */
-.empty{ padding:72px 40px; text-align:center; }
+.empty{
+  flex:1 1 auto;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  padding:40px 40px 80px;
+  text-align:center;
+}
 .empty-glyph{
   font-family:var(--mono); font-size:34px; font-weight:700;
   color:var(--accent-dim); margin-bottom:14px;
 }
 .empty-title{ margin:0 0 6px; font-size:16px; font-weight:600; }
-.empty-sub{ margin:0 0 20px; font-size:14px; line-height:1.5; color:var(--text-dim); }
-.empty-actions{ display:flex; flex-direction:column; gap:10px; }
+.empty-sub{ margin:0 0 22px; font-size:14px; line-height:1.5; color:var(--text-dim); }
+.empty-actions{ display:flex; flex-direction:column; gap:10px; width:100%; max-width:300px; }
 .empty-btn{
   width:100%; padding:13px 0;
-  background:var(--bg-panel-2);
+  background:none;
   border:1px solid var(--border); border-radius:10px;
-  color:var(--text); font-size:15px; font-weight:600;
+  color:var(--text-dim); font-size:15px; font-weight:600;
   cursor:pointer;
 }
 .empty-btn.primary{ background:var(--accent); border-color:var(--accent); color:#10131a; }

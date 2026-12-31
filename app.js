@@ -229,6 +229,8 @@ function renderLibrary(){
   $('btnNew').hidden = rows.length === 0;
   // Nothing to search until there's at least one document.
   $('searchWrap').hidden = state.docs.length === 0;
+  // The empty state already offers Import — don't duplicate it in the header.
+  $('btnImport').hidden = state.docs.length === 0;
 
   if (!rows.length && q){
     emptyState.querySelector('.empty-title').textContent = 'No matches';
@@ -236,7 +238,7 @@ function renderLibrary(){
   } else if (!rows.length){
     emptyState.querySelector('.empty-title').textContent = 'No documents yet';
     emptyState.querySelector('.empty-sub').textContent =
-      'Write one, or bring in .md files from Files.';
+      'Create a document, or import one from Files.';
   }
 
   for (const doc of rows){
