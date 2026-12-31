@@ -236,7 +236,7 @@ function renderLibrary(){
   } else if (!rows.length){
     emptyState.querySelector('.empty-title').textContent = 'No documents yet';
     emptyState.querySelector('.empty-sub').textContent =
-      'Tap + to write one, or import .md files from Files.';
+      'Write one, or bring in .md files from Files.';
   }
 
   for (const doc of rows){

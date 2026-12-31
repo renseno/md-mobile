@@ -1,4 +1,4 @@
-const CACHE = 'md-mobile-v7';
+const CACHE = 'md-mobile-v8';
 const ASSETS = [
   './',
   './index.html',
