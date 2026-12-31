@@ -513,7 +513,14 @@ document.addEventListener('visibilitychange', () => {
    ================================================================ */
 async function init(){
   setupMarked();
-  mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' });
+  // Mermaid is optional — never let it block the library from loading.
+  try{
+    if (typeof mermaid !== 'undefined'){
+      mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' });
+    }
+  }catch(err){
+    console.warn('mermaid init failed', err);
+  }
   btnYaml.classList.toggle('on', state.showFrontmatter);
   await loadDocs();
 
