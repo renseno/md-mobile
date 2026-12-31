@@ -117,7 +117,7 @@ button{ font-family:inherit; touch-action:manipulation; }
 /* ---------------- fab ---------------- */
 .fab{
   position:fixed;
-  right:20px; bottom:calc(24px + var(--safe-b));
+  right:16px; bottom:calc(24px + var(--safe-b));
   width:56px; height:56px;
   display:grid; place-items:center;
   border:none; border-radius:50%;
@@ -285,6 +285,27 @@ button{ font-family:inherit; touch-action:manipulation; }
 .sheet-item:active{ background:var(--bg-panel-2); }
 .sheet-item.danger{ color:var(--danger); }
 .sheet-item.cancel{ color:var(--text-dim); }
+
+/* inline rename (prompt() is unreliable in iOS standalone mode) */
+.rename-input{
+  width:100%; height:44px;
+  padding:0 12px; margin:2px 0 12px;
+  background:var(--bg-panel-2);
+  border:1px solid var(--border); border-radius:10px;
+  color:var(--text); font-size:16px;
+  -webkit-appearance:none; appearance:none;
+}
+.rename-input:focus{ outline:none; border-color:var(--accent-dim); }
+.rename-actions{ display:flex; gap:10px; }
+.rename-btn{
+  flex:1 1 50%;
+  padding:13px 0;
+  background:var(--bg-panel-2);
+  border:1px solid var(--border); border-radius:10px;
+  color:var(--text); font-size:16px; font-weight:600;
+  cursor:pointer;
+}
+.rename-btn.primary{ background:var(--accent); border-color:var(--accent); color:#10131a; }
 @keyframes up{ from{ transform:translateY(100%); } }
 @keyframes fade{ from{ opacity:0; } }
 

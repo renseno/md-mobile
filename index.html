@@ -96,10 +96,19 @@
 <div class="sheet-scrim" id="sheetScrim" hidden></div>
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-grip"></div>
-  <button class="sheet-item" data-sheet="export">Export / Save to Files</button>
-  <button class="sheet-item" data-sheet="rename">Rename</button>
-  <button class="sheet-item danger" data-sheet="delete">Delete</button>
-  <button class="sheet-item cancel" data-sheet="cancel">Cancel</button>
+  <div id="sheetActions">
+    <button class="sheet-item" data-sheet="export">Export / Save to Files</button>
+    <button class="sheet-item" data-sheet="rename">Rename</button>
+    <button class="sheet-item danger" data-sheet="delete">Delete</button>
+    <button class="sheet-item cancel" data-sheet="cancel">Cancel</button>
+  </div>
+  <div id="sheetRename" hidden>
+    <input type="text" id="renameInput" class="rename-input" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Document name">
+    <div class="rename-actions">
+      <button class="rename-btn" id="renameCancel">Cancel</button>
+      <button class="rename-btn primary" id="renameSave">Save</button>
+    </div>
+  </div>
 </div>
 
 <div class="toasts" id="toasts"></div>

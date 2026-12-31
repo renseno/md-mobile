@@ -423,20 +423,33 @@ async function exportDoc(){
 /* ================================================================
    SHEET
    ================================================================ */
-function openSheet(){ sheet.hidden = false; sheetScrim.hidden = false; }
+function openSheet(){
+  sheet.hidden = false;
+  sheetScrim.hidden = false;
+  $('sheetActions').hidden = false;
+  $('sheetRename').hidden = true;
+}
 function closeSheet(){ sheet.hidden = true; sheetScrim.hidden = true; }
 
-async function renameDoc(){
+function openRename(){
+  const doc = state.docs.find(d => d.id === state.currentId);
+  $('sheetActions').hidden = true;
+  $('sheetRename').hidden = false;
+  const input = $('renameInput');
+  input.value = doc ? stripExt(doc.name) : '';
+  setTimeout(() => { input.focus(); input.select(); }, 60);
+}
+
+async function commitRename(){
+  const trimmed = $('renameInput').value.trim();
+  if (!trimmed){ closeSheet(); return; }
   const doc = await dbGet(state.currentId);
-  if (!doc) return;
-  const next = prompt('Rename document', stripExt(doc.name));
-  if (next === null) return;
-  const trimmed = next.trim();
-  if (!trimmed) return;
+  if (!doc){ closeSheet(); return; }
   doc.name = safeFileName(trimmed);
   doc.updatedAt = Date.now();
   await dbPut(doc);
   docTitle.textContent = stripExt(doc.name);
+  closeSheet();
   toast('Renamed', 'success');
 }
 
@@ -499,12 +512,17 @@ sheetScrim.addEventListener('click', closeSheet);
 sheet.addEventListener('click', async e => {
   const btn = e.target.closest('.sheet-item');
   if (!btn) return;
+  if (btn.dataset.sheet === 'rename'){ openRename(); return; }
   closeSheet();
   switch (btn.dataset.sheet){
     case 'export': await exportDoc(); break;
-    case 'rename': await renameDoc(); break;
     case 'delete': await deleteDoc(); break;
   }
+});
+$('renameSave').addEventListener('click', commitRename);
+$('renameCancel').addEventListener('click', closeSheet);
+$('renameInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ e.preventDefault(); commitRename(); }
 });
 
 // Keep the current doc saved when the app is backgrounded.
