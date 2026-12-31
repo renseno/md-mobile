@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Markdown</title>
+
+<meta name="theme-color" content="#1b1c20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Markdown">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/js-yaml.min.js"></script>
+<script src="vendor/mermaid.min.js" defer></script>
+</head>
+<body>
+
+<!-- ============ LIBRARY ============ -->
+<div class="view" id="viewLibrary">
+  <header class="bar">
+    <div class="bar-title">Markdown</div>
+    <button class="icon-btn" id="btnImport" aria-label="Import files">
+      <svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div class="search-wrap">
+    <input type="search" id="searchInput" class="search-input" placeholder="Search" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+
+  <div class="scroll" id="libraryScroll">
+    <div class="doc-list" id="docList"></div>
+    <div class="empty" id="emptyState">
+      <div class="empty-glyph">M↓</div>
+      <p class="empty-title">No documents yet</p>
+      <p class="empty-sub">Tap + to write one, or import .md files from Files.</p>
+    </div>
+  </div>
+
+  <button class="fab" id="btnNew" aria-label="New document">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<div class="view" id="viewDoc" hidden>
+  <header class="bar doc-bar">
+    <button class="icon-btn" id="btnBack" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="doc-title" id="docTitle"></div>
+    <button class="icon-btn" id="btnMenu" aria-label="More">
+      <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <div class="mode-row">
+    <div class="segmented" id="modeToggle">
+      <button class="seg active" data-mode="preview">Read</button>
+      <button class="seg" data-mode="edit">Edit</button>
+    </div>
+    <button class="pill" id="btnYaml" hidden>YAML</button>
+  </div>
+
+  <div class="scroll doc-scroll" id="docScroll">
+    <div class="preview-content" id="preview"></div>
+    <textarea id="editor" class="code-area" spellcheck="false" autocapitalize="sentences" hidden></textarea>
+  </div>
+
+  <div class="toolbar" id="toolbar" hidden>
+    <div class="toolbar-inner">
+      <button class="tbtn" data-insert="h1">H1</button>
+      <button class="tbtn" data-insert="h2">H2</button>
+      <button class="tbtn" data-insert="bold"><b>B</b></button>
+      <button class="tbtn" data-insert="italic"><i>I</i></button>
+      <button class="tbtn" data-insert="bullet">• List</button>
+      <button class="tbtn" data-insert="number">1. List</button>
+      <button class="tbtn" data-insert="check">☑ List</button>
+      <button class="tbtn" data-insert="quote">Quote</button>
+      <button class="tbtn" data-insert="code">Code</button>
+      <button class="tbtn" data-insert="link">Link</button>
+      <button class="tbtn" data-insert="table">Table</button>
+      <button class="tbtn" data-insert="hr">HR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHEET ============ -->
+<div class="sheet-scrim" id="sheetScrim" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-grip"></div>
+  <button class="sheet-item" data-sheet="export">Export / Save to Files</button>
+  <button class="sheet-item" data-sheet="rename">Rename</button>
+  <button class="sheet-item danger" data-sheet="delete">Delete</button>
+  <button class="sheet-item cancel" data-sheet="cancel">Cancel</button>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<input type="file" id="fileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
