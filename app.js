@@ -539,6 +539,37 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ================================================================
+   INSTALL HINT — iOS never shows an install button, so say where it is
+   ================================================================ */
+const HINT_KEY = 'md-install-hint-dismissed';
+
+function isStandalone(){
+  return window.navigator.standalone === true ||
+    window.matchMedia('(display-mode: standalone)').matches;
+}
+
+function isIosSafari(){
+  const ua = navigator.userAgent;
+  const ios = /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return ios && !/CriOS|FxiOS|EdgiOS/.test(ua);
+}
+
+function initInstallHint(){
+  const hint = $('installHint');
+  if (isStandalone() || localStorage.getItem(HINT_KEY) === '1'){
+    hint.hidden = true;
+    return;
+  }
+  // On iOS Safari this is the only way in; elsewhere it is still accurate advice.
+  hint.hidden = !isIosSafari();
+  $('installHintClose').addEventListener('click', () => {
+    hint.hidden = true;
+    localStorage.setItem(HINT_KEY, '1');
+  });
+}
+
+/* ================================================================
    INIT
    ================================================================ */
 async function init(){
@@ -552,6 +583,7 @@ async function init(){
     console.warn('mermaid init failed', err);
   }
   btnYaml.classList.toggle('on', state.showFrontmatter);
+  initInstallHint();
   await loadDocs();
 
   if ('serviceWorker' in navigator){
